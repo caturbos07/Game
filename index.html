@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Growtopia</title>
+<style>
+:root{--ink:#26334a;--muted:#69758a;--bg:#f5f7ff;--purple:#7567d9;--purple2:#eeeaff;--mint:#dff6ed;--peach:#fff0df;--pink:#ffe8ef;--line:#e8eaf3;--white:#fff;--green:#26996c;--red:#df6573;--shadow:0 12px 35px #39466b12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Nunito,"Segoe UI",Arial,sans-serif;color:var(--ink)}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padding:11px 16px;font-weight:800}button:focus,input:focus,textarea:focus{outline:3px solid #bcb4ff;outline-offset:2px}.primary{background:var(--purple);color:white}.soft{background:var(--purple2);color:var(--purple)}.danger{background:#fff0f1;color:var(--red)}.success{background:#e4f8ef;color:var(--green)}.muted{color:var(--muted)}.small{font-size:13px}.hidden{display:none!important}.wrap{max-width:1120px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#a99cff,#72d8b3);display:grid;place-items:center;font-size:25px}.brand h1{font-size:19px;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.card{background:white;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}.login{max-width:540px;margin:7vh auto}.login h2{font-size:27px;margin:8px 0}.login p{color:var(--muted);line-height:1.55}.field{margin:15px 0}.field label{display:block;font-weight:800;font-size:14px;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fcfcff;color:var(--ink)}.field textarea{min-height:95px;resize:vertical}.rolegrid,.grid3,.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.role{padding:18px;background:#fbfaff;border:1px solid var(--line);border-radius:17px;text-align:left}.role b{display:block;margin:8px 0 4px}.role span{font-size:28px}.role:hover{border-color:var(--purple);transform:translateY(-2px)}.header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0}.header h2{margin:0;font-size:25px}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.nav button{background:white;color:var(--muted);border:1px solid var(--line)}.nav button.active{background:var(--purple);color:white;border-color:var(--purple)}.stat{padding:18px;border-radius:18px;background:white;border:1px solid var(--line)}.stat strong{font-size:27px;display:block}.stat span{font-size:13px;color:var(--muted)}.daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:9px;margin:16px 0}.daybtn{background:white;border:1px solid var(--line);color:var(--ink);padding:13px 5px}.daybtn.active{background:var(--purple);color:white}.mission{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;padding:17px 0;border-bottom:1px solid var(--line)}.mission:last-child{border-bottom:0}.mission h4{margin:0 0 6px}.mission p{margin:0;color:var(--muted);line-height:1.5;font-size:14px}.actions{display:flex;gap:7px;flex-shrink:0}.actions button{min-width:48px;font-size:18px;padding:9px}.done{background:#e4f8ef;color:var(--green)}.notdone{background:#fff0f1;color:var(--red)}.pill{display:inline-block;border-radius:99px;padding:5px 10px;font-size:12px;font-weight:800;background:var(--purple2);color:var(--purple)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}.progress{height:9px;background:#edf0f7;border-radius:20px;overflow:hidden;min-width:90px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#7d6ce0,#67cda2);border-radius:20px}.story{line-height:1.75;font-size:16px}.story h3{color:var(--purple)}.storybox{background:linear-gradient(135deg,#f1edff,#e9fbf3);border-radius:18px;padding:22px;margin:12px 0}.note{background:#fff9e9;border:1px solid #f5e9c7;padding:14px;border-radius:14px;line-height:1.5}.empty{text-align:center;padding:28px;color:var(--muted)}.footer{text-align:center;color:#929bb0;font-size:12px;padding:30px 0}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.tag{font-size:12px;color:var(--muted)}.editline{display:grid;grid-template-columns:1fr auto;gap:8px;margin:9px 0}.editline input{min-width:0;padding:10px;border:1px solid var(--line);border-radius:10px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#26334a;color:white;padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);z-index:5}
+@media(max-width:720px){.wrap{padding:15px}.rolegrid,.grid3,.stats{grid-template-columns:1fr}.daygrid{grid-template-columns:repeat(4,1fr)}.header{align-items:flex-start;flex-direction:column}.mission{flex-direction:column}.actions{width:100%}.actions button{flex:1}.brand h1{font-size:16px}}
+
+.hamburger{font-size:20px;padding:9px 13px}.menuwrap{position:relative}.dropdown{position:absolute;right:0;top:48px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:14px;padding:8px;min-width:170px;z-index:20}.dropdown button{display:block;width:100%;text-align:left;background:white;color:var(--ink);margin:2px 0}.dropdown button:hover{background:var(--purple2)}
+.chapter{border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;background:#fff}.chapter h3{margin-top:0}.locked{opacity:.78}.reset{background:#fff7df;color:#9a741c}.submitted{background:#e4f8ef;color:var(--green);padding:12px;border-radius:12px;margin:12px 0}
+</style></head><body><main class="wrap">
+<div class="top"><div class="brand"><div class="logo">🌱</div><div><h1>Growtopia</h1><p>Learn to Be Good, Grow to Be Great</p></div></div><div class="menuwrap"><button class="soft hamburger" onclick="toggleMenu()" aria-label="Buka menu">☰</button><div id="dropdown" class="dropdown hidden"><button onclick="showAuth('register')">📝 Daftar</button><button onclick="logout()">↪ Keluar / Logout</button></div></div></div>
+<section id="loginView" class="card login"><div style="font-size:42px">📚✨</div><h2>Selamat datang, Penjelajah!</h2><p>Belajar hak dan kewajiban melalui cerita dan misi baik selama tujuh hari.</p>
+<div id="welcomeActions">
+<button class="primary" style="width:100%;margin:8px 0" onclick="showAuth('login')">🔐 Login</button>
+<button class="soft" style="width:100%;margin:4px 0" onclick="showAuth('register')">📝 Daftar akun baru</button>
+<button id="resumeButton" class="success hidden" style="width:100%;margin:8px 0" onclick="resumeSavedSession()">▶ Lanjutkan sebagai pengguna terdaftar</button>
+</div>
+<div id="authPanel" class="hidden">
+<div class="field"><label>Nama lengkap</label><input id="authName" autocomplete="name" placeholder="Masukkan nama lengkap"></div>
+<div class="field"><label id="authRoleLabel">Masuk sebagai</label><select id="authRole"><option value="student">Peserta didik</option><option value="teacher">Guru</option><option value="parent">Orang tua peserta didik</option></select></div>
+<div class="field"><label id="authNumberLabel">Nomor induk siswa</label><input id="authNumber" inputmode="numeric" maxlength="8" placeholder="Contoh: 27123456 (27 + 6 angka)"></div>
+<button id="authSubmit" class="primary" style="width:100%" onclick="submitAuth()">Masuk</button>
+<button id="authBack" class="soft" style="width:100%;margin-top:8px" onclick="cancelAuth()">Kembali</button>
+<p id="authHint" class="small muted">Nama minimal dua kata. Nomor untuk semua peran: 27 diikuti tepat 6 angka.</p>
+</div>
+<p class="small">Guru menggunakan NIP 12 angka berawalan 12027. Siswa dan orang tua menggunakan nomor induk 6 angka berawalan 27.</p></section>
+<section id="appView" class="hidden"><div style="margin:14px 0 4px"><button class="soft" onclick="returnHome()" aria-label="Kembali ke halaman awal">← Kembali ke halaman awal</button></div><div class="header"><div><span class="pill" id="rolePill">DASHBOARD</span><h2 id="welcome">Halo!</h2><p class="muted" id="subtitle">Mari belajar dan bertumbuh bersama.</p></div><div id="quickInfo"></div></div><div id="nav" class="nav"></div><div id="content"></div></section>
+<div class="footer">🌼 Belajar bertanggung jawab dimulai dari kebiasaan kecil setiap hari.</div></main><div id="toast" class="toast hidden"></div>
+<script>
+const TEACHER_NIP='120270000001';
+const defaultMissions=[
+[['Merapikan tempat tidur','Setelah bangun tidur, saya merapikan bantal dan selimut secara mandiri.'],['Membantu menata meja makan','Saya membantu orang tua menata meja makan sebelum dan sesudah makan.'],['Ucapkan terima kasih','Saya mengucapkan terima kasih kepada anggota keluarga yang telah membantu saya hari ini.']],
+[['Susun kembali barang pribadi','Saya mengembalikan buku, alat tulis, dan mainan ke tempatnya setelah digunakan.'],['Bantu pekerjaan ringan','Saya membantu pekerjaan rumah yang ringan dan aman, seperti menyapu atau melipat pakaian kecil.'],['Dengarkan anggota keluarga','Saya mendengarkan cerita anggota keluarga tanpa memotong pembicaraan dan menyampaikan pendapat dengan sopan.']],
+[['Menyiram tanaman','Saya menyiram tanaman yang ada di sekitar rumah atau sekolah.'],['Berikan cahaya pada tanaman','Saya memastikan tanaman mendapat cahaya matahari yang cukup dengan bantuan orang dewasa.'],['Memberikan pupuk','Dengan bantuan orang dewasa, saya memberi pupuk pada tanaman agar tumbuh subur.']],
+[['Periksa area sekitar rumah','Saya membantu membersihkan atau menyapu teras hingga bersih.'],['Buang sampah pada tempatnya','Saya membuang sampah ke tempat sampah.'],['Pisahkan sampah sederhana','Saya memisahkan sampah sisa makanan dan sampah plastik sesuai tempat yang tersedia.']],
+[['Gunakan air secukupnya','Saat mencuci tangan, saya membasahi tangan, mematikan keran saat memakai sabun, lalu membilasnya.'],['Matikan lampu saat tidak dipakai','Saya memeriksa bersama orang tua apakah ada lampu di ruangan kosong yang perlu dimatikan. Saya tidak menyentuh kabel atau stopkontak.'],['Ingatkan dengan sopan','Jika melihat keran mengalir atau lampu menyala tanpa digunakan, saya mengingatkan keluarga dengan sopan.']],
+[['Rawat hewan dan tumbuhan','Jika ada hewan peliharaan atau tanaman di dekat rumah, saya membantu merawatnya bersama orang dewasa.'],['Amati makhluk hidup','Saya mengamati satu hewan atau tumbuhan dari jarak aman, lalu mencatat tempat hidup dan ciri yang terlihat.'],['Bersikap ramah pada hewan','Saya tidak mengejar, mengganggu, atau menyakiti hewan. Hewan liar dibiarkan di habitatnya.']],
+[['Lakukan kebaikan tanpa diminta','Saya memilih satu bantuan ringan untuk keluarga yang aman dan sesuai kemampuan.'],['Buat aksi kecil untuk alam','Bersama keluarga, saya melakukan aksi seperti menyiram tanaman, merapikan halaman, atau memilah sampah.'],['Bagikan pelajaranmu','Saya menceritakan kepada keluarga tiga hak dan tiga kewajiban yang saya pelajari selama tujuh hari.']]
+];
+const seed={teachers:[{nip:TEACHER_NIP,name:'Guru Kelas 4'}],accounts:[],materials:[{title:'Bab 1 — Pagi yang Menyenangkan',body:'Setiap pagi, Alya bangun di kamar yang nyaman. Ia berhak mendapatkan kasih sayang, makanan, tempat tinggal, dan kesempatan untuk belajar. Setelah bangun, Alya merapikan bantal dan selimutnya. Ibu tersenyum melihat Alya bertanggung jawab terhadap tempat tidurnya.\n\nAlya belajar bahwa hak adalah sesuatu yang layak diterima, sedangkan kewajiban adalah sesuatu yang harus dilakukan dengan tanggung jawab.'},{title:'Bab 2 — Belajar dan Berteman',body:'Di sekolah, Alya berhak memperoleh pelajaran, menggunakan fasilitas sekolah, dan merasa aman. Ia juga berkewajiban mendengarkan guru, menjaga kebersihan kelas, menaati aturan, serta menghargai teman.\n\nSaat melihat pensil Bima jatuh, Alya membantu mengambilkannya. Mereka belajar bahwa saling menghormati membuat kelas nyaman.'},{title:'Bab 3 — Menyayangi Lingkungan',body:'Sore hari, Alya menyiram tanaman bersama Ayah. Tanaman membutuhkan air dan cahaya matahari untuk tumbuh. Alya membuang sampah pada tempatnya dan menggunakan air secukupnya.\n\nLingkungan yang bersih dan sehat dapat dinikmati bersama, sehingga setiap orang berkewajiban menjaganya.'},{title:'Bab 4 — Aku Bisa Bertanggung Jawab',body:'Selama tujuh hari, Alya mencoba melakukan kebiasaan baik di rumah dan lingkungan. Ia membantu keluarga, merawat tanaman, menghemat air, serta bersikap ramah kepada hewan. Alya memahami bahwa hak dan kewajiban perlu berjalan seimbang.'}],students:[{nis:'270001',name:'Alya Putri'},{nis:'270002',name:'Bima Pratama'}],missions:defaultMissions.map(d=>d.map(x=>({title:x[0],desc:x[1]}))),status:{},notes:{}};
+let db=loadDB(),current=null,role=null,activeTab='',activeDay=0;
+const SESSION_KEY='lkpdHakKewajibanSession';
+db.teachers ||= [{nip:TEACHER_NIP,name:'Guru Kelas 4'}]; db.accounts ||= []; db.materials ||= JSON.parse(JSON.stringify(seed.materials)); db.submitted ||= {};
+// Profil contoh yang sudah tersedia dianggap telah terdaftar.
+for(const t of db.teachers){if(!db.accounts.some(a=>a.role==='teacher'&&String(a.id)===String(t.nip)))db.accounts.push({role:'teacher',id:String(t.nip),name:t.name});}
+for(const st of db.students){if(!db.accounts.some(a=>a.role==='student'&&String(a.id)===String(st.nis)))db.accounts.push({role:'student',id:String(st.nis),name:st.name});}
+function migrateSave(){save()} migrateSave();
+
+function loadDB(){try{return JSON.parse(localStorage.getItem('lkpdHakKewajiban'))||structuredClone(seed)}catch(e){return JSON.parse(JSON.stringify(seed))}}
+function save(){localStorage.setItem('lkpdHakKewajiban',JSON.stringify(db))}
+function saveSession(){
+ const account=db.accounts.find(a=>a.role===role&&String(a.id)===String(current.id));
+ if(!account)return;
+ try{localStorage.setItem(SESSION_KEY,JSON.stringify({id:String(current.id),name:account.name,role}))}
+ catch(e){toast('Sesi tidak dapat disimpan di browser ini.')}
+}
+function getSavedSession(){
+ try{return JSON.parse(localStorage.getItem(SESSION_KEY)||'null')}catch(e){return null}
+}
+function clearSavedSession(){localStorage.removeItem(SESSION_KEY)}
+function restoreSavedSession(){
+ const s=getSavedSession();
+ if(!s||!s.id||!s.role)return false;
+ const account=db.accounts.find(a=>a.role===s.role&&String(a.id)===String(s.id)&&String(a.name).toLowerCase()===String(s.name).toLowerCase());
+ if(!account)return false;
+ if(s.role==='teacher'&&!db.teachers.some(t=>String(t.nip)===String(s.id)))return false;
+ if(s.role==='student'&&!db.students.some(t=>String(t.nis)===String(s.id)))return false;
+ if(s.role==='parent'&&!db.students.some(t=>String(t.nis)===String(s.id)))return false;
+ current={id:String(s.id),name:s.role==='parent'?(db.students.find(t=>String(t.nis)===String(s.id))||{}).name:s.name};
+ role=s.role;
+ document.getElementById('loginView').classList.add('hidden');
+ document.getElementById('appView').classList.remove('hidden');
+ showApp();
+ return true;
+}
+function resumeSavedSession(){if(!restoreSavedSession())toast('Sesi tersimpan tidak ditemukan. Silakan login kembali.');}
+function updateResumeButton(){
+ const b=document.getElementById('resumeButton');
+ if(b)b.classList.toggle('hidden',!getSavedSession());
+}
+function key(nis,day,index){return `${nis}_${day}_${index}`}
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.remove('hidden');setTimeout(()=>el.classList.add('hidden'),2200)}
+function toggleMenu(){document.getElementById('dropdown').classList.toggle('hidden')}
+function showAuth(mode='login'){
+ document.getElementById('dropdown').classList.add('hidden');
+ document.getElementById('welcomeActions').classList.add('hidden');
+ document.getElementById('authPanel').classList.remove('hidden');
+ setAuthMode(mode);
+}
+function hideAuth(){
+ document.getElementById('authPanel').classList.add('hidden');
+ document.getElementById('welcomeActions').classList.remove('hidden');
+}
+function cancelAuth(){
+ document.getElementById('authName').value='';
+ document.getElementById('authNumber').value='';
+ hideAuth();
+ document.getElementById('dropdown').classList.add('hidden');
+ toast(window.authMode==='register'?'Pendaftaran dibatalkan. Data tidak disimpan.':'Kembali ke halaman utama.');
+}
+function setAuthMode(mode){
+ window.authMode=mode;
+ document.getElementById('authSubmit').textContent=mode==='register'?'Daftar':'Masuk';
+ document.getElementById('authRoleLabel').textContent=mode==='register'?'Daftar sebagai':'Masuk sebagai';
+ document.getElementById('authHint').textContent=mode==='register'
+  ?'Isi nama lengkap, pilih peran, lalu masukkan NIP atau nomor induk. Setelah daftar berhasil, Anda akan kembali ke halaman utama.'
+  :'Masukkan nama lengkap, pilih peran, dan masukkan nomor yang sudah didaftarkan.';
+ updateNumberHint();
+}
+function updateNumberHint(){
+ const r=document.getElementById('authRole').value;
+ const teacher=r==='teacher';
+ document.getElementById('authNumberLabel').textContent=teacher?'NIP Guru':'Nomor induk siswa';
+ document.getElementById('authNumber').placeholder=teacher?'Contoh: 120271234567 (12 angka)':'Contoh: 27123456 (8 angka)';
+ document.getElementById('authNumber').maxLength=teacher?12:8;
+ document.getElementById('authNumber').value='';
+ document.getElementById('authNumber').inputMode='numeric';
+}
+document.addEventListener('change',e=>{if(e.target.id==='authRole')updateNumberHint()});
+function submitAuth(){
+ const name=(document.getElementById('authName').value||'').trim().replace(/\s+/g,' ');
+ const r=document.getElementById('authRole').value;
+ const id=(document.getElementById('authNumber').value||'').trim();
+ if(name.split(/\s+/).filter(Boolean).length<2)return toast('Masukkan nama lengkap, minimal dua kata.');
+ if(r==='teacher'?!/^12027\d{7}$/.test(id):(window.authMode==='register'?!/^27\d{6}$/.test(id):!/^27\d{4}$/.test(id)&&!/^27\d{6}$/.test(id)))
+  return toast(r==='teacher'?'NIP harus 12 angka dan diawali 12027.':'Nomor induk harus diawali 27 dan diikuti tepat 6 angka (8 angka seluruhnya).');
+
+ const accounts=db.accounts||(db.accounts=[]);
+ const existing=accounts.find(a=>a.role===r&&String(a.id)===id);
+ if(window.authMode==='register'){
+  if(existing)return toast('Nomor ini sudah terdaftar. Silakan pilih Login.');
+  if(r==='teacher'){
+   if(db.teachers.some(t=>String(t.nip)===id))return toast('NIP sudah terdaftar. Silakan login dengan nama yang terdaftar.');
+   db.teachers.push({nip:id,name});
+  }else if(r==='student'){
+   if(db.students.some(t=>String(t.nis)===id))return toast('Nomor induk sudah terdaftar. Silakan login dengan nama yang terdaftar.');
+   db.students.push({nis:id,name});
+  }else{
+   const student=db.students.find(t=>String(t.nis)===id);
+   if(!student)return toast('Nomor induk anak belum terdaftar sebagai siswa.');
+  }
+  accounts.push({role:r,id,name});
+  save();
+  document.getElementById('authName').value='';
+  document.getElementById('authNumber').value='';
+  hideAuth();
+  document.getElementById('dropdown').classList.add('hidden');
+  toast('Pendaftaran berhasil! Silakan klik Login di halaman utama untuk masuk.');
+  return;
+ }
+
+ if(!existing)return toast('Akun belum terdaftar. Silakan pilih Daftar terlebih dahulu.');
+ if(existing.name.toLocaleLowerCase()!==name.toLocaleLowerCase())return toast('Nama tidak sesuai dengan data pendaftaran.');
+ if(r==='teacher'&&!db.teachers.some(t=>String(t.nip)===id&&t.name.toLocaleLowerCase()===name.toLocaleLowerCase()))return toast('Data guru tidak ditemukan atau tidak sesuai.');
+ if(r==='student'&&!db.students.some(t=>String(t.nis)===id&&t.name.toLocaleLowerCase()===name.toLocaleLowerCase()))return toast('Data siswa tidak ditemukan atau tidak sesuai.');
+ if(r==='parent'&&!db.students.some(t=>String(t.nis)===id))return toast('Data siswa untuk nomor induk tersebut tidak ditemukan.');
+ const student=r==='parent'?db.students.find(t=>String(t.nis)===id):null;
+ current={id,name:r==='parent'?student.name:name};
+ role=r;
+ document.getElementById('loginView').classList.add('hidden');
+ document.getElementById('appView').classList.remove('hidden');
+ showApp();
+}
+function returnHome(){
+ current=null; role=null; activeTab='';
+ document.getElementById('appView').classList.add('hidden');
+ document.getElementById('loginView').classList.remove('hidden');
+ document.getElementById('dropdown').classList.add('hidden');
+ hideAuth();
+ document.getElementById('authName').value='';
+ document.getElementById('authNumber').value='';
+ toast('Kembali ke halaman awal. Data akun dan pembelajaran tetap tersimpan.');
+}
+function enterRole(r){role=r;showApp()}
+function showApp(){document.getElementById('loginView').classList.add('hidden');document.getElementById('appView').classList.remove('hidden');document.getElementById('rolePill').textContent=role==='teacher'?'DASHBOARD GURU':role==='student'?'DASHBOARD SISWA':'DASHBOARD ORANG TUA';document.getElementById('welcome').textContent=role==='teacher'?'Halo, Bapak/Ibu Guru!':role==='student'?`Halo, ${current.name}!`:`Pantau perkembangan ${current.name}`;document.getElementById('subtitle').textContent=role==='teacher'?'Kelola data guru, siswa, materi, pantau misi, dan berikan catatan.':role==='student'?'Ayo lakukan kebiasaan baik dan selesaikan misi setiap hari!':'Lihat misi yang telah ditandai anak selama tujuh hari.';let tabs=role==='teacher'?[['teachers','👩‍🏫 Data Guru'],['students','👧 Data Siswa'],['missions','📋 Misi Siswa'],['notes','📝 Catatan Guru'],['material','📖 Materi']]:role==='student'?[['guide','💡 Petunjuk'],['material','📖 Materi'],['missions','⭐ Misi 7 Hari']]:[['progress','📊 Perkembangan Misi']];document.getElementById('nav').innerHTML=tabs.map(t=>`<button class="${activeTab===t[0]?'active':''}" onclick="tab('${t[0]}')">${t[1]}</button>`).join('');tab(tabs[0][0])}
+function tab(t){activeTab=t;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.getAttribute('onclick')===`tab('${t}')`));if(role==='teacher')({teachers:renderTeachers,students:renderStudents,missions:renderTeacherMissions,notes:renderNotes,material:renderTeacherMaterial}[t])();if(role==='student')({guide:renderGuide,material:renderMaterial,missions:renderStudentMissions}[t])();if(role==='parent')renderParent();}
+function logout(){document.getElementById('dropdown').classList.add('hidden');if(!current){hideAuth();return}if(!confirm('Apakah Anda yakin ingin keluar? Akun dan data pembelajaran tetap tersimpan, tetapi login otomatis akan dihentikan.'))return;clearSavedSession();returnHome();}
+function countDone(nis){let yes=0,no=0;for(let d=0;d<7;d++)for(let i=0;i<3;i++){let v=db.status[key(nis,d,i)];if(v==='yes')yes++;if(v==='no')no++}return {yes,no,total:21,pct:Math.round(yes/21*100)}}
+function renderStudents(){let rows=db.students.map((s,i)=>{let c=countDone(s.nis);return `<tr><td>${i+1}</td><td><b>${esc(s.name)}</b></td><td>${esc(s.nis)}</td><td>${c.yes}/21</td><td><div class="progress"><i style="width:${c.pct}%"></i></div><span class="tag">${c.pct}% selesai</span></td><td><button class="danger" onclick="removeStudent('${s.nis}')">Hapus</button></td></tr>`}).join('');document.getElementById('content').innerHTML=`<div class="card"><div class="header"><div><h2>Data Peserta Didik</h2><p class="muted">Nomor induk digunakan siswa dan orang tua untuk masuk.</p></div><span class="pill">${db.students.length} siswa</span></div><div class="row"><div class="field"><label>Nama siswa</label><input id="newName" placeholder="Contoh: Citra Ananda"></div><div class="field"><label>Nomor induk siswa</label><input id="newNis" placeholder="Contoh: 4003"></div><div style="flex:0 0 auto;margin-top:14px"><button class="primary" onclick="addStudent()">+ Tambah</button></div></div><div class="tablewrap"><table><thead><tr><th>No.</th><th>Nama</th><th>NIS</th><th>Misi selesai</th><th>Perkembangan</th><th>Aksi</th></tr></thead><tbody>${rows||'<tr><td colspan="6" class="empty">Belum ada data siswa.</td></tr>'}</tbody></table></div></div>`}
+function addStudent(){let name=document.getElementById('newName').value.trim(),nis=document.getElementById('newNis').value.trim();if(!name||!nis)return toast('Nama dan nomor induk harus diisi.');if(db.students.some(s=>s.nis===nis))return toast('Nomor induk sudah digunakan.');db.students.push({name,nis});save();renderStudents();toast('Data siswa berhasil ditambahkan.')}
+function removeStudent(nis){if(!confirm('Hapus data siswa ini?'))return;db.students=db.students.filter(s=>s.nis!==nis);Object.keys(db.status).filter(k=>k.startsWith(nis+'_')).forEach(k=>delete db.status[k]);save();renderStudents()}
+function dayPicker(){return `<div class="daygrid">${Array.from({length:7},(_,d)=>`<button class="daybtn ${activeDay===d?'active':''}" onclick="setDay(${d})">Hari ke-${d+1}</button>`).join('')}</div>`}
+function setDay(d){activeDay=d;tab(activeTab)}
+function renderTeacherMissions(){let d=activeDay,rows=db.students.map(s=>{let vals=db.missions[d].map((_,i)=>db.status[key(s.nis,d,i)]);let done=vals.filter(v=>v==='yes').length;return `<tr><td><b>${esc(s.name)}</b><div class="tag">NIS ${esc(s.nis)}</div></td><td>${vals.map(v=>v==='yes'?'<span class="pill" style="background:#e4f8ef;color:#26996c">✓ Selesai</span>':v==='no'?'<span class="pill" style="background:#fff0f1;color:#df6573">✗ Belum</span>':'<span class="pill">Belum diisi</span>').join('<br style="margin:3px">')}</td><td>${done}/3</td></tr>`}).join('');document.getElementById('content').innerHTML=`<div class="card"><h2>Pemantauan Misi Siswa</h2><p class="muted">Pilih hari untuk melihat jawaban setiap siswa.</p>${dayPicker()}<div class="note"><b>Misi hari ke-${d+1}</b><br>${db.missions[d].map((m,i)=>`${i+1}. ${esc(m.title)}`).join('<br>')}</div><div class="tablewrap" style="margin-top:15px"><table><thead><tr><th>Nama siswa</th><th>Status misi 1, 2, dan 3</th><th>Jumlah selesai</th></tr></thead><tbody>${rows||'<tr><td colspan="3" class="empty">Belum ada siswa.</td></tr>'}</tbody></table></div></div><div class="card" style="margin-top:16px"><h3>Ubah isi misi hari ke-${d+1}</h3><p class="muted small">Guru dapat menyunting judul dan petunjuk misi. Perubahan tersimpan di perangkat ini.</p>${db.missions[d].map((m,i)=>`<div class="field"><label>Misi ${i+1} — judul</label><input id="mt${i}" value="${attr(m.title)}"><label style="margin-top:8px">Petunjuk</label><textarea id="md${i}">${esc(m.desc)}</textarea></div>`).join('')}<button class="primary" onclick="saveMissionEdits(${d})">Simpan perubahan misi</button></div>`}
+function saveMissionEdits(d){for(let i=0;i<3;i++){db.missions[d][i].title=document.getElementById('mt'+i).value.trim();db.missions[d][i].desc=document.getElementById('md'+i).value.trim()}save();renderTeacherMissions();toast('Perubahan misi disimpan.')}
+function renderNotes(){let d=activeDay;document.getElementById('content').innerHTML=`<div class="card"><h2>Catatan Guru</h2><p class="muted">Catatan umum untuk seluruh siswa pada hari yang dipilih.</p>${dayPicker()}<div class="field"><label>Catatan hari ke-${d+1}</label><textarea id="noteText" placeholder="Tuliskan apresiasi, pengingat, atau evaluasi kegiatan siswa...">${esc(db.notes[d]||'')}</textarea></div><button class="primary" onclick="saveNote(${d})">Simpan catatan</button></div>`}
+function saveNote(d){db.notes[d]=document.getElementById('noteText').value;save();toast('Catatan guru berhasil disimpan.')}
+function renderGuide(){document.getElementById('content').innerHTML=`<div class="card"><h2>💡 Petunjuk Penggunaan</h2><div class="storybox"><h3>Hai, Penjelajah Hebat!</h3>Ikuti langkah mudah berikut untuk menggunakan LKPD digital ini.</div><ol class="story"><li>Masuk menggunakan nomor induk siswa.</li><li>Pilih menu <b>Materi</b> untuk membaca cerita tentang hak dan kewajiban.</li><li>Pilih menu <b>Misi 7 Hari</b>, lalu pilih hari yang sedang dikerjakan.</li><li>Baca setiap misi dan lakukan kegiatan yang aman serta sesuai kemampuanmu.</li><li>Tekan tombol <b>✓ Sudah</b> jika sudah melaksanakan atau <b>✗ Belum</b> jika belum melaksanakan.</li><li>Jawablah dengan jujur. Gunakan tombol ↻ untuk mereset pilihan yang salah. Setelah yakin, tekan Kumpulkan. Misi yang sudah dikumpulkan tidak dapat diubah.</li></ol><div class="note">🌟 Mintalah bantuan orang tua untuk kegiatan yang membutuhkan pendampingan. Jangan menyentuh kabel, stopkontak, alat tajam, atau bahan berbahaya.</div></div>`}
+function renderMaterial(){let chapters=db.materials.map((m,i)=>`<div class="storybox"><h3>${esc(m.title)}</h3>${esc(m.body).split('\\n').filter(Boolean).map(p=>`<p>${p}</p>`).join('')}</div>`).join('');document.getElementById('content').innerHTML=`<div class="card story"><span class="pill">BAHAN BACAAN • KELAS 4</span><h2>📖 Petualangan Hak dan Kewajiban</h2><p class="muted">Materi ini disiapkan oleh guru. Selamat membaca setiap bab!</p>${chapters}<div class="note">🌻 Hak adalah sesuatu yang layak kita terima. Kewajiban adalah sesuatu yang harus kita lakukan dengan tanggung jawab.</div></div>`}
+function renderTeacherMaterial(){document.getElementById('content').innerHTML=`<div class="card"><h2>📖 Kelola Materi Pembelajaran</h2><p class="muted">Guru dapat mengubah judul dan isi setiap bab. Perubahan akan langsung tampil sama pada dashboard siswa.</p>${db.materials.map((m,i)=>`<div class="chapter"><div class="field"><label>Judul Bab ${i+1}</label><input id="chTitle${i}" value="${attr(m.title)}"></div><div class="field"><label>Isi Materi Bab ${i+1}</label><textarea id="chBody${i}" style="min-height:180px">${esc(m.body)}</textarea></div><button class="primary" onclick="saveChapter(${i})">Simpan Bab ${i+1}</button></div>`).join('')}<button class="soft" onclick="addChapter()">＋ Tambah Bab</button></div>`}
+function saveChapter(i){db.materials[i]={title:document.getElementById('chTitle'+i).value.trim()||`Bab ${i+1}`,body:document.getElementById('chBody'+i).value.trim()};save();renderTeacherMaterial();toast('Materi bab berhasil diperbarui.')}
+function addChapter(){db.materials.push({title:`Bab ${db.materials.length+1} — Judul Materi`,body:'Tuliskan materi pembelajaran di sini.'});save();renderTeacherMaterial()}
+function renderTeachers(){let rows=db.teachers.map((t,i)=>`<tr><td>${i+1}</td><td><input id="teacherName${i}" value="${attr(t.name)}"></td><td><input id="teacherNip${i}" value="${attr(t.nip)}"></td><td><button class="soft" onclick="saveTeacher(${i})">Simpan</button> <button class="danger" onclick="deleteTeacher(${i})">Hapus</button></td></tr>`).join('');document.getElementById('content').innerHTML=`<div class="card"><h2>👩‍🏫 Data Guru</h2><p class="muted">NIP yang terdaftar dapat digunakan untuk mendaftar sebagai guru.</p><div class="tablewrap"><table><thead><tr><th>No.</th><th>Nama lengkap guru</th><th>NIP guru</th><th>Aksi</th></tr></thead><tbody>${rows}</tbody></table></div><h3>Tambah Guru</h3><div class="row"><div class="field"><label>Nama lengkap</label><input id="addTeacherName"></div><div class="field"><label>NIP</label><input id="addTeacherNip"></div><button class="primary" onclick="addTeacher()">＋ Tambah</button></div></div>`}
+function saveTeacher(i){let name=document.getElementById('teacherName'+i).value.trim(),nip=document.getElementById('teacherNip'+i).value.trim();if(!name||!nip)return toast('Nama dan NIP wajib diisi.');if(db.teachers.some((t,j)=>j!==i&&t.nip===nip))return toast('NIP sudah digunakan.');let old=db.teachers[i].nip;db.teachers[i]={name,nip};db.accounts.forEach(a=>{if(a.role==='teacher'&&a.id===old){a.id=nip;a.name=name}});save();renderTeachers();toast('Data guru diperbarui.')}
+function addTeacher(){let name=document.getElementById('addTeacherName').value.trim(),nip=document.getElementById('addTeacherNip').value.trim();if(!name||!nip)return toast('Nama dan NIP wajib diisi.');if(db.teachers.some(t=>t.nip===nip))return toast('NIP sudah terdaftar.');db.teachers.push({name,nip});save();renderTeachers()}
+function deleteTeacher(i){if(db.teachers.length===1)return toast('Minimal harus ada satu data guru.');if(!confirm('Hapus data guru ini?'))return;let nip=db.teachers[i].nip;db.teachers.splice(i,1);db.accounts=db.accounts.filter(a=>!(a.role==='teacher'&&a.id===nip));save();renderTeachers()}
+function renderStudentMissions(){let d=activeDay;let cards=db.missions[d].map((m,i)=>{let v=db.status[key(current.id,d,i)],locked=!!db.submitted[key(current.id,d)];return `<div class="mission ${locked?'locked':''}"><div><h4>${i+1}. ${esc(m.title)}</h4><p>${esc(m.desc)}</p><div style="margin-top:8px">${v==='yes'?'<span class="pill" style="background:#e4f8ef;color:#26996c">✓ Kamu sudah melaksanakan</span>':v==='no'?'<span class="pill" style="background:#fff0f1;color:#df6573">✗ Belum dilaksanakan</span>':'<span class="pill">Belum memilih</span>'}</div></div><div class="actions"><button class="done" ${locked?'disabled':''} aria-label="Sudah" onclick="setStatus(${d},${i},'yes')">✓</button><button class="notdone" ${locked?'disabled':''} aria-label="Belum" onclick="setStatus(${d},${i},'no')">✕</button><button class="reset" ${locked?'disabled':''} aria-label="Reset" onclick="setStatus(${d},${i},'reset')">↻</button></div></div>`}).join('');let c=countDone(current.id);document.getElementById('content').innerHTML=`<div class="card"><h2>⭐ Misi Baik Selama 7 Hari</h2><p class="muted">Pilih hari, lakukan tiga misi, lalu tandai sesuai kegiatan yang benar-benar kamu lakukan.</p><div class="stats"><div class="stat"><strong>${c.yes}/21</strong><span>Misi selesai</span></div><div class="stat"><strong>${c.pct}%</strong><span>Perkembanganmu</span></div><div class="stat"><strong>🌱</strong><span>Terus lakukan kebaikan!</span></div></div>${dayPicker()}<div class="note">📌 <b>Hari ke-${d+1}:</b> Kerjakan misi dengan jujur. Mintalah bantuan orang tua untuk kegiatan yang perlu didampingi.</div>${cards}<div class="submitted">${db.submitted[key(current.id,d)]?'🔒 Misi hari ini sudah dikumpulkan dan tidak dapat diedit lagi.':'📤 Periksa kembali pilihanmu, lalu klik Kumpulkan jika semua sudah sesuai.'}</div><button class="primary" ${db.submitted[key(current.id,d)]?'disabled':''} onclick="submitDay(${d})">📤 Kumpulkan Misi Hari ke-${d+1}</button><p class="small muted">Tombol ↻ digunakan untuk mengosongkan pilihan jika salah klik. Setelah dikumpulkan, jawaban terkunci.</p></div>`}
+function setStatus(d,i,v){if(db.submitted[key(current.id,d)])return toast('Misi sudah dikumpulkan dan terkunci.');let k=key(current.id,d,i);if(v==='reset')delete db.status[k];else db.status[k]=v;save();renderStudentMissions();toast(v==='reset'?'Pilihan berhasil direset.':'Jawaban misi berhasil disimpan.')}
+function submitDay(d){if(db.submitted[key(current.id,d)])return;let missing=db.missions[d].some((m,i)=>!db.status[key(current.id,d,i)]);if(missing&&!confirm('Masih ada misi yang belum dipilih. Tetap kumpulkan?'))return; if(!confirm('Kumpulkan misi hari ke-'+(d+1)+'? Setelah dikumpulkan, jawaban tidak bisa diedit.'))return;db.submitted[key(current.id,d)]=true;save();renderStudentMissions();toast('Misi berhasil dikumpulkan!')}
+function renderParent(){let dlist=Array.from({length:7},(_,d)=>{let vals=db.missions[d].map((m,i)=>db.status[key(current.id,d,i)]);let done=vals.filter(v=>v==='yes').length;return `<div class="card" style="margin-bottom:13px"><div class="header"><div><h3 style="margin:0">Hari ke-${d+1}</h3><span class="tag">${done} dari 3 misi sudah ditandai selesai</span></div><span class="pill">${done}/3 selesai</span></div>${db.missions[d].map((m,i)=>{let v=vals[i];return `<div class="mission"><div><h4>${esc(m.title)}</h4><p>${esc(m.desc)}</p></div>${v==='yes'?'<span class="pill" style="background:#e4f8ef;color:#26996c">✓ Sudah</span>':v==='no'?'<span class="pill" style="background:#fff0f1;color:#df6573">✕ Belum</span>':'<span class="pill">Belum diisi</span>'}</div>`}).join('')}</div>`}).join('');let c=countDone(current.id);document.getElementById('content').innerHTML=`<div class="stats"><div class="stat"><strong>${c.yes}/21</strong><span>Misi ditandai sudah</span></div><div class="stat"><strong>${c.no}</strong><span>Misi ditandai belum</span></div><div class="stat"><strong>${c.pct}%</strong><span>Penyelesaian misi</span></div></div><p class="muted">Berikut status misi ${esc(current.name)}. Tampilan ini hanya untuk memantau tanda yang dipilih siswa.</p>${dlist}`}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function attr(s){return esc(s).replace(/\n/g,' ')}
+window.addEventListener('DOMContentLoaded',()=>{
+ if(!restoreSavedSession())updateResumeButton();
+});
+</script></body></html>
